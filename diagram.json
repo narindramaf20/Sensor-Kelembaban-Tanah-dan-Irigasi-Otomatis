@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "attrs": {
+        "env": "micropython-20260406-v1.28.0"
+      }
+    },
+
+    {
+      "type": "wokwi-potentiometer",
+      "id": "sensor_tanah",
+      "top": -130,
+      "left": -120,
+      "attrs": {
+        "label": "Kelembaban Tanah"
+      }
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "pompa_air",
+      "top": -110,
+      "left": 120,
+      "attrs": {
+        "color": "blue",
+        "label": "Pompa Air"
+      }
+    }
+  ],
+
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "" ],
+    [ "esp:RX", "$serialMonitor:TX", "" ],
+
+    [ "esp:GND.1", "sensor_tanah:GND", "black", [] ],
+    [ "esp:3V3", "sensor_tanah:VCC", "red", [] ],
+    [ "esp:34", "sensor_tanah:SIG", "green", [] ],
+
+    [ "esp:GND.2", "pompa_air:C", "black", [] ],
+    [ "esp:25", "pompa_air:A", "blue", [] ]
+  ]
+}
